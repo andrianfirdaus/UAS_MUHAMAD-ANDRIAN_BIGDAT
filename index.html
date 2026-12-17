@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Mainan Ceria & Gemoy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-hero: #FDE68A; /* Kuning ceria untuk tema toko mainan */
+      --bg-page: #FFFBEB;
+      --card-bg: #FFFFFF;
+      --card-border: #FCD34D;
+      --text-primary: #291D18;
+      --text-secondary: #5C473C;
+      --accent-dot: #16A34A;
+      --bubble-bg: #FEF3C7;
+      --btn-primary: #F59E0B;
+      --btn-hover: #D97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background-color: var(--bg-hero);
+      padding: 48px 24px 64px;
+    }
+
+    .hero-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 450px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--accent-dot);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .hero-illustration {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Main Content Grid */
+    .main-container {
+      max-width: 1000px;
+      margin: -28px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 6px 20px rgba(41, 29, 24, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    /* Daftar Mainan & Harga */
+    .toy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toy-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .toy-name {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .toy-dots {
+      flex: 1;
+      border-bottom: 1.5px dotted #D6C7B2;
+      margin: 0 10px;
+    }
+
+    .toy-price {
+      font-weight: 700;
+      color: #B45309;
+      white-space: nowrap;
+    }
+
+    /* Tanya Asisten Chatbox */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+      padding-right: 4px;
+    }
+
+    .chat-bubble {
+      background-color: var(--bubble-bg);
+      color: var(--text-primary);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      max-width: 90%;
+    }
+
+    .chat-bubble.user {
+      background-color: #291D18;
+      color: #FFFFFF;
+      align-self: flex-end;
+    }
+
+    .quick-questions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-btn {
+      background-color: #FFFBEB;
+      border: 1px solid var(--card-border);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-btn:hover {
+      background-color: var(--bg-hero);
+    }
+
+    .chat-input-group {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .chat-input-group input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .chat-input-group input:focus {
+      border-color: var(--btn-primary);
+    }
+
+    .chat-input-group button {
+      background-color: var(--btn-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .chat-input-group button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    @media (max-width: 768px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+      .hero-text h1 {
+        font-size: 2.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bagian Header / Hero -->
+  <header class="hero">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h1>Toko Mainan<br />Ceria & Gemoy</h1>
+        <p>Tanya stok mainan, harga, dan jam buka ke asisten kami.</p>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>Sedang buka, tutup jam 21.00</span>
+        </div>
+      </div>
+
+      <!-- Ilustrasi SVG Karakter Mainan Gemoy -->
+      <div class="hero-illustration">
+        <svg width="210" height="190" viewBox="0 0 210 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Balok Susun & Robot Lucu -->
+          <rect x="42" y="25" width="52" height="52" rx="12" fill="#EF4444" />
+          <text x="68" y="59" text-anchor="middle" fill="#FFF" font-size="24" font-weight="800">A</text>
+
+          <rect x="106" y="35" width="52" height="52" rx="12" fill="#3B82F6" />
+          <text x="132" y="69" text-anchor="middle" fill="#FFF" font-size="24" font-weight="800">B</text>
+
+          <!-- Badan Kotak Mainan Gemoy -->
+          <rect x="30" y="72" width="150" height="92" rx="28" fill="#F97316" />
+          <rect x="30" y="72" width="150" height="22" rx="11" fill="#FB923C" />
+
+          <!-- Wajah Gemoy -->
+          <circle cx="80" cy="122" r="7" fill="#291D18" />
+          <circle cx="130" cy="122" r="7" fill="#291D18" />
+          <circle cx="64" cy="132" r="8" fill="#FDBA74" opacity="0.8" />
+          <circle cx="146" cy="132" r="8" fill="#FDBA74" opacity="0.8" />
+          <path d="M97 127C101 134 109 134 113 127" stroke="#291D18" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Roda Mainan -->
+          <circle cx="65" cy="168" r="14" fill="#291D18" />
+          <circle cx="65" cy="168" r="6" fill="#FDE68A" />
+          <circle cx="145" cy="168" r="14" fill="#291D18" />
+          <circle cx="145" cy="168" r="6" fill="#FDE68A" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama 2 Kolom -->
+  <main class="main-container">
+    <!-- Kolom Kiri: Katalog Mainan -->
+    <section class="card">
+      <h2>Katalog Mainan</h2>
+      <ul class="toy-list">
+        <li class="toy-item">
+          <span class="toy-name">Lego Balok Susun (100 pcs)</span>
+          <span class="toy-dots"></span>
+          <span class="toy-price">85.000</span>
+        </li>
+        <li class="toy-item">
+          <span class="toy-name">Boneka Beruang Gemoy</span>
+          <span class="toy-dots"></span>
+          <span class="toy-price">65.000</span>
+        </li>
+        <li class="toy-item">
+          <span class="toy-name">Mobil Remote Control</span>
+          <span class="toy-dots"></span>
+          <span class="toy-price">120.000</span>
+        </li>
+        <li class="toy-item">
+          <span class="toy-name">Puzzle Kayu Edukasi</span>
+          <span class="toy-dots"></span>
+          <span class="toy-price">35.000</span>
+        </li>
+        <li class="toy-item">
+          <span class="toy-name">Set Masak-Masakan Mini</span>
+          <span class="toy-dots"></span>
+          <span class="toy-price">55.000</span>
+        </li>
+        <li class="toy-item">
+          <span class="toy-name">Action Figure Robot</span>
+          <span class="toy-dots"></span>
+          <span class="toy-price">95.000</span>
+        </li>
+        <li class="toy-item">
+          <span class="toy-name">Slime Warna-Warni Cup</span>
+          <span class="toy-dots"></span>
+          <span class="toy-price">15.000</span>
+        </li>
+        <li class="toy-item">
+          <span class="toy-name">Kartu Uno & Board Game</span>
+          <span class="toy-dots"></span>
+          <span class="toy-price">25.000</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Kolom Kanan: Tanya Asisten -->
+    <section class="card">
+      <h2>Tanya asisten</h2>
+      <div class="chat-box" id="chatBox">
+        <div class="chat-bubble">
+          Halo, selamat datang di <strong>Toko Mainan Ceria & Gemoy</strong>. Mau tanya katalog mainan, harga, atau jam buka?
+        </div>
+      </div>
+
+      <div class="quick-questions">
+        <button class="quick-btn" onclick="askQuick('Jam buka toko jam berapa?')">Jam buka?</button>
+        <button class="quick-btn" onclick="askQuick('Mainan apa yang paling laris?')">Mainan terlaris?</button>
+        <button class="quick-btn" onclick="askQuick('Ada mainan edukasi anak?')">Mainan edukasi?</button>
+      </div>
+
+      <form class="chat-input-group" onsubmit="sendMessage(event)">
+        <input type="text" id="userInput" placeholder="Ketik pertanyaanmu di sini..." required />
+        <button type="submit">Kirim</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const chatBox = document.getElementById('chatBox');
+    const userInput = document.getElementById('userInput');
+
+    function appendMessage(text, isUser = false) {
+      const bubble = document.createElement('div');
+      bubble.className = 'chat-bubble' + (isUser ? ' user' : '');
+      bubble.innerHTML = text;
+      chatBox.appendChild(bubble);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getBotReply(question) {
+      const q = question.toLowerCase();
+      if (q.includes('jam') || q.includes('buka') || q.includes('tutup')) {
+        return 'Kami buka setiap hari pukul <strong>09.00 – 21.00 WIB</strong>. Yuk mampir!';
+      } else if (q.includes('laris') || q.includes('rekomendasi') || q.includes('favorit')) {
+        return 'Yang paling laris minggu ini adalah <strong>Lego Balok Susun (Rp 85.000)</strong> dan <strong>Boneka Beruang Gemoy (Rp 65.000)</strong>!';
+      } else if (q.includes('edukasi') || q.includes('anak') || q.includes('puzzle')) {
+        return 'Untuk melatih kreativitas anak, tersedia <strong>Puzzle Kayu Edukasi (Rp 35.000)</strong> dan <strong>Lego Balok Susun (Rp 85.000)</strong>.';
+      } else if (q.includes('harga') || q.includes('berapa')) {
+        return 'Harga mainan kami mulai dari <strong>Rp 15.000</strong> (Slime Cup) hingga <strong>Rp 120.000</strong> (Mobil RC). Semua tertera di Katalog Mainan sebelah kiri ya!';
+      } else {
+        return 'Terima kasih sudah bertanya! Semua stok di Katalog Mainan saat ini <strong>Ready Stock</strong> dan bisa dibungkus kado gratis.';
+      }
+    }
+
+    function sendMessage(e) {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      appendMessage(text, true);
+      userInput.value = '';
+
+      setTimeout(() => {
+        appendMessage(getBotReply(text), false);
+      }, 350);
+    }
+
+    function askQuick(question) {
+      appendMessage(question, true);
+      setTimeout(() => {
+        appendMessage(getBotReply(question), false);
+      }, 350);
+    }
+  </script>
+</body>
+</html>
